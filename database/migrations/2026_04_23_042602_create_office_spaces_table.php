@@ -19,13 +19,14 @@ return new class extends Migration
             $table->string('name');
             $table->string('slug');
             $table->string('thumbnail');
-            $table->string('about');
+            $table->text('about');
             $table->foreignId('city_id')->constrained()->cascadeOnDelete();
-            $table->string('is-open');
-            $table->string('is-full-booked');
-            $table->string('price');
-            $table->string('duration');
-            $table->string('address');
+            $table->boolean('is-open');
+            $table->boolean('is-full-booked');
+            $table->unsignedInteger('price');
+            $table->unsignedInteger('duration');
+            $table->text('address');
+            $table->softDeletes();
             $table->timestamps();
         });
     }
